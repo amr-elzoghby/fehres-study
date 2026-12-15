@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576" xml:lang="ar">
+<title>الأوضاع الأساسية الخمسة والانبطاح من الأوضاع الخاصة</title>
+<desc>الوقوف على القدمين، الجلوس تربيعًا، الجثو على الركبتين، الرقود على الظهر، التعلق باليدين، والانبطاح مع مواجهة الأرض.</desc>
+<defs>
+<style>
+text{font-family:"Noto Kufi Arabic",Arial,sans-serif;font-size:28px;font-weight:700;text-anchor:middle;fill:#183847}
+.s{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.skin{fill:#e69563}.hair{fill:#3d3033}.shirt{fill:#ff9661}.pants{fill:#1d415d}.shoe{fill:#142f46}
+</style>
+<g id="panel"><rect x="-114" y="4" width="228" height="278" rx="25" fill="#f3f7f6"/></g>
+<g id="base"><path class="s" d="M-91 193H91" stroke="#c1d4d4" stroke-width="3"/></g>
+<g id="torso">
+<path d="M-17 57Q-24 58 -22 67L-19 112Q0 117 19 112L22 67Q24 58 17 57L6 55H-6Z" class="shirt"/>
+<path d="M-18 61L-15 98L-9 113L-19 112L-22 66Z" fill="#e87b4d"/>
+<path d="M-7 54Q0 68 7 54" stroke="#fff8ea" stroke-width="4" fill="none"/>
+<path class="skin" d="M-6 46H6V56Q0 63 -6 56Z"/>
+<path class="s" stroke="#e69563" stroke-width="8" d="M-15 38H15"/>
+<path class="skin" d="M-15 29Q-14 15 0 15Q15 16 15 29V37Q14 51 0 52Q-14 51 -15 37Z"/>
+<path class="hair" d="M-16 37Q-21 15 -7 14Q8 5 17 17L13 18Q19 24 15 37L11 32L10 25Q4 30 -10 26L-12 34Z"/>
+<path class="s" stroke="#332c32" stroke-width="3.3" d="M-6 36v1M6 36v1"/>
+<path class="s" stroke="#974831" stroke-width="1.8" d="M-4 43Q0 46 4 43"/>
+<path d="M6 67h8v5l-4 3l-4 -3z" fill="#fff5d7"/>
+</g>
+<g id="leg">
+<path class="s" d="M10 113L8 146L7 181" stroke="#1d415d" stroke-width="17"/>
+<path class="s" d="M16 119L14 146L13 176" stroke="#386481" stroke-width="2.5"/>
+<path class="shoe" d="M1 179H14Q17 184 23 185Q27 191 20 191H2Z"/>
+<path class="s" d="M3 190H22" stroke="#86b9bc" stroke-width="3"/>
+</g>
+<g id="arm">
+<path class="s" d="M21 63Q27 78 28 91L29 120" stroke="#e69563" stroke-width="11"/>
+<path class="s" d="M21 64L25 78" stroke="#f48a52" stroke-width="16"/>
+<path class="s" d="M18 79L32 75" stroke="#fff8ea" stroke-width="2.8"/>
+</g>
+<g id="side">
+<path class="s" d="M0 109L1 118" stroke="#1d415d" stroke-width="25"/>
+<path class="s" d="M7 66L9 115" stroke="#bf724c" stroke-width="10"/>
+<path class="skin" d="M-6 45H6V62H-6Z"/>
+<path class="shirt" d="M-13 69Q-13 56 -2 55Q10 53 13 67L12 112H-13Z"/>
+<path class="skin" d="M-14 30Q-12 16 0 16Q16 16 16 34L20 39L16 40Q16 54 3 50Q-16 48 -14 30Z"/>
+<path class="hair" d="M-11 45Q-23 20 -7 15Q3 8 18 18Q18 28 5 26L1 37L-3 36L-4 45Z"/>
+<circle cx="-1" cy="38" r="4" class="skin"/><circle cx="11" cy="34" r="1.8" class="hair"/>
+<path class="s" d="M11 44L14 45" stroke="#974831" stroke-width="1.7"/>
+<path class="s" d="M-2 64L-3 90L1 119" stroke="#d48156" stroke-width="11"/>
+<path class="s" d="M-2 64L-3 78" stroke="#e87244" stroke-width="16"/>
+<path class="s" d="M-10 78L4 79" stroke="#fff8ea" stroke-width="3"/>
+</g>
+<g id="lie">
+<path class="s" d="M0 112L0 147L0 182" stroke="#1d415d" stroke-width="22"/>
+<path class="s" d="M0 122L0 147L0 178" stroke="#386481" stroke-width="3"/>
+<path class="shoe" d="M-12 177H11L7 200Q0 207 -10 196Z"/>
+<path class="s" d="M-12 181L-8 195" stroke="#86b9bc" stroke-width="3"/>
+<use xlink:href="#side"/>
+</g>
+<g id="sittingarm">
+<path class="s" d="M20 62L31 87L42 107" stroke="#e69563" stroke-width="11"/>
+<path class="s" d="M20 63L26 77" stroke="#f48a52" stroke-width="16"/>
+<path class="s" d="M20 80L33 74" stroke="#fff8ea" stroke-width="2.8"/>
+</g>
+<g id="hangleg">
+<path class="s" d="M10 113L8 146L8 181" stroke="#1d415d" stroke-width="17"/>
+<path class="s" d="M16 119L14 146L14 176" stroke="#386481" stroke-width="2.5"/>
+<path class="shoe" d="M1 179H15L16 196Q14 201 5 200L2 198Z"/>
+<path class="s" d="M5 199H14" stroke="#86b9bc" stroke-width="3"/>
+</g>
+<g id="hangarm">
+<path class="s" d="M19 64L26 38L34 11" stroke="#e69563" stroke-width="11"/>
+<path class="s" d="M19 64L23 48" stroke="#f48a52" stroke-width="16"/>
+<path class="s" d="M16 46L30 50" stroke="#fff8ea" stroke-width="2.8"/>
+</g>
+</defs>
+<g transform="translate(600 0)"><use xlink:href="#panel"/><use xlink:href="#base"/>
+<use xlink:href="#leg"/><use xlink:href="#leg" transform="scale(-1 1)"/><use xlink:href="#arm"/><use xlink:href="#arm" transform="scale(-1 1)"/><use xlink:href="#torso"/>
+<text y="250">الوقوف</text></g>
+<g transform="translate(360 0)"><use xlink:href="#panel"/><use xlink:href="#base"/>
+<g transform="translate(0 54)">
+<ellipse cx="0" cy="119" rx="25" ry="13" class="pants"/>
+<use xlink:href="#torso"/>
+<path class="s" d="M-12 118L-43 116L29 129" stroke="#193950" stroke-width="18"/>
+<path class="s" d="M25 129L39 130" stroke="#102739" stroke-width="14"/>
+<path class="s" d="M12 118L43 116L-29 129" stroke="#2e546d" stroke-width="18"/>
+<path class="s" d="M-25 129L-39 130" stroke="#102739" stroke-width="14"/>
+<use xlink:href="#sittingarm"/><use xlink:href="#sittingarm" transform="scale(-1 1)"/>
+</g>
+<text y="250">جلوس التربيع</text></g>
+<g transform="translate(120 0)"><use xlink:href="#panel"/><use xlink:href="#base"/>
+<g transform="translate(26 34)">
+<path class="s" d="M0 115V147H-37" stroke="#1d415d" stroke-width="21"/>
+<path class="s" d="M0 123V146H-32" stroke="#386481" stroke-width="3"/>
+<path class="shoe" d="M-34 138L-33 157L-54 156Q-60 151 -51 146Z"/>
+<use xlink:href="#side"/>
+</g><text y="250">الجثو</text></g>
+<g transform="translate(600 288)"><use xlink:href="#panel"/><use xlink:href="#base"/>
+<use xlink:href="#lie" transform="translate(-104 177) rotate(-90)"/>
+<path class="s" d="M-70 138V95M-82 107L-70 95L-58 107" stroke="#47887d" stroke-width="5"/>
+<text y="250">الرقود</text></g>
+<g transform="translate(360 288)"><use xlink:href="#panel"/>
+<g transform="translate(0 13) scale(.94)">
+<path class="s" d="M-72 10H72" stroke="#31526b" stroke-width="11"/>
+<use xlink:href="#hangleg"/><use xlink:href="#hangleg" transform="scale(-1 1)"/>
+<use xlink:href="#hangarm"/><use xlink:href="#hangarm" transform="scale(-1 1)"/><use xlink:href="#torso"/>
+<path class="s" d="M-37 7V14M-31 8V14M31 8V14M37 7V14" stroke="#e69563" stroke-width="7"/>
+</g><text y="250">التعلّق</text></g>
+<g transform="translate(120 288)"><rect x="-114" y="4" width="228" height="278" rx="25" fill="#fff1e4"/>
+<use xlink:href="#base"/>
+<use xlink:href="#lie" transform="translate(-104 174) scale(1 -1) rotate(-90)"/>
+<text y="60" style="font-size:23px;fill:#a44718">وضع خاص</text>
+<path class="s" d="M-70 92V137M-82 125L-70 137L-58 125" stroke="#c86c40" stroke-width="5"/>
+<text y="250">الانبطاح</text></g>
+</svg>
