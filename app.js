@@ -34,14 +34,14 @@ const nav=[['home','الرئيسية'],['books','المواد'],['quiz','الت�
 const meta=[
  ['العلوم التربوية','مدخل إلى العلوم التربوية لطفل الروضة',8,'مرتفع','أول امتحان، وفيه أسماء مفكرين وتواريخ ومقارنات. هنخلّص الشرح قبل يوم المراجعة.','#ddf4e8'],
  ['التربية الموسيقية','المهارات الأساسية في التربية الموسيقية للأطفال',12,'مرتفع','المراجعة للتحريري فقط. قارن بين الرموز والأزمنة وحلّ أسئلة على طرق التدريس والآلات.','#eee9ff'],
- ['اللغة العربية','اللغة العربية',15,'مرتفع','أطول مسار وفيه إعراب وبلاغة ومقالي. بينه وبين الموسيقى يومان كاملان.','#ffefcf'],
+ ['اللغة العربية','اللغة العربية',15,'مرتفع','أطول مسار وفيه إعراب وبلاغة ومقالي. هنبدأ بعد امتحان الموسيقى يوم ٢٧ ديسمبر، ويوم ٢٩ أطول يوم وفيه مراجعة وامتحان تجريبي.','#ffefcf'],
  ['التدريب الميداني','التدريب الميداني',19,'متوسط','المواقف قريبة من التطبيق، لكن الاستمارات والأرقام محتاجة حل بإيدك.','#e1f3fa'],
- ['العلوم النفسية','مدخل إلى العلوم النفسية',25,'متوسط إلى مرتفع','مدارس ومصطلحات متشابهة. عندك خمسة أيام كاملة، هنشارك جزء منها مع النمو.','#fff2c9'],
- ['علم نفس النمو','علم نفس النمو ومشكلات الطفولة',28,'مرتفع','الفصول الأربعة فيها نظريات وتطبيقات. هنبدأ قبل امتحان العلوم النفسية عشان الفاصل يومين.','#def4e6'],
+ ['العلوم النفسية','مدخل إلى العلوم النفسية',25,'متوسط إلى مرتفع','مدارس ومصطلحات متشابهة. عندك وقت من بعد امتحان الميداني لحد ٨ يناير، كله للعلوم النفسية.','#fff2c9'],
+ ['علم نفس النمو','علم نفس النمو ومشكلات الطفولة',28,'مرتفع','الفصول الأربعة فيها نظريات وتطبيقات. هنبدأ بعد امتحان العلوم النفسية يوم ٩ يناير؛ يوم ١١ نكمّل آخر جزئين ونراجع.','#def4e6'],
  ['التربية الرياضية','المهارات الأساسية في التربية الرياضية',32,'متوسط إلى مرتفع','سبعة فصول فيها نظريات وأوضاع حركية. تدرّب على الرسم وكتابة التمرين.','#ffe5d9']
 ];
 // Day zero stays fixed to preserve progress dates and the exam calendar.
-const firstDay=2;
+const firstDay=4;
 const ids=keys(BOOKS),units={},Qs={},all=[],base=Date.UTC(2026,11,15),dayms=86400000;
 ids.forEach((id,i)=>{
  const b=BOOKS[id];[b.short,b.name,b.day,b.level,b.reason,b.bg]=meta[i];b.id=id;b.gap=i?b.day-meta[i-1][2]-1:b.day-firstDay;
@@ -49,7 +49,7 @@ ids.forEach((id,i)=>{
  b.q=b.units.flatMap(u=>u.q);
 });
 const courses=values(BOOKS),qs=values(Qs);
-const layout=['','','03 22','03 13','03 23','03 13','03 23','R0','12 22','12 22','13 32','R1','23 31','25','R2','34','35','33 52','R3','42 52','42 52','43 62','43 52','44 51','R4','52','51 63','R5','62','63','64','R6',''];
+const layout=["","","","","05","05","05","R0","14","15","14","R1","27","28","25 R2","35","35","35","R3","42","43","43","43","43","R4","55","55","52 R5","64","65","65","R6",""];
 const counters=ids.map(()=>0);
 const plan=layout.map((s,d)=>s?s.split(' ').flatMap(tok=>{
  if(tok[0]==='R')return ['review-'+ids[+tok[1]],'mock-'+ids[+tok[1]]];
@@ -73,6 +73,7 @@ let toastId;
 function say(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>t.classList.remove('show'),2700)}
 const courseDone=b=>b.units.filter(u=>st.done[u.id]!=null).length,done=id=>st.done[id]!=null;
 const errors=()=>qs.filter(q=>st.ans[q.id]&&!st.ans[q.id].ok);
+const currentErrors=()=>errors().filter(q=>q.c===nextExam()?.id);
 const pending=()=>plan.slice(0,Math.max(0,today)).flat().filter(id=>!done(id)&&!isPast(bookFor(id)));
 const bookFor=id=>BOOKS[units[id]?.c||id.split('-')[1]];
 const firstTask=()=>[...pending(),...(plan[today]||[])].find(id=>!done(id)&&!isPast(bookFor(id)));
@@ -101,11 +102,11 @@ const subjectWarning=b=>b.id==='growth'?'<div class="hintline growthNote">'+ic('
 function hero(){
  const b=nextExam(),up=firstTask(),h=now.hr<5||now.hr>=17?'مساء':'صباح',remain=b?b.day-today:0;
  const sub=today<firstDay?'بداية المذاكرة <strong>'+wd(firstDay)+' '+dt(firstDay)+'</strong>. عندك '+span(courses[0].gap-1)+' للشرح ويوم للمراجعة قبل امتحان العلوم التربوية.':b?(remain>0?'فاضل <strong>'+span(remain)+'</strong> على امتحان <strong>'+b.short+'</strong>':(now.m<540?'امتحان '+b.short+' النهارده الساعة ٩ صباحًا.':'امتحان '+b.short+' لحد الساعة ١٠:٣٠.')):'خلصت فترة الامتحانات. كل الموضوعات والتدريبات لسه متاحة.';
- const cta=today<firstDay?link('شوف أول يوم','calendar/plan','solid','calendar'):st.sess?btn('كمّل التدريب','resume','solid','play'):up?btn(doneList().length?'كمّل المذاكرة':'ابدأ المذاكرة','planned:'+up,'solid','book'):(due().length?btn('راجع اللي ذاكرته','due','solid','redo'):link(today<=32?'افتح المواد':'راجع المواد','books','solid','books'));
+ const cta=b?.day===today?link('راجع قبل الامتحان','review/'+b.id,'solid','book'):today<firstDay?link('شوف أول يوم','calendar/plan','solid','calendar'):st.sess?btn('كمّل التدريب','resume','solid','play'):up?btn(doneList().length?'كمّل المذاكرة':'ابدأ المذاكرة','planned:'+up,'solid','book'):(due().length?btn('راجع اللي ذاكرته','due','solid','redo'):link(today<=32?'افتح المواد':'راجع المواد','books','solid','books'));
  return '<section class="hero"><div class="heroText"><div class="date">'+ic('calendar',18)+wd(today)+'، '+dt(today,true)+'</div><h1>'+h+' <span>الخير<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q50 -2 97 8" stroke="#ffb524" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>!</h1><p>'+sub+'</p>'+cta+'</div><div class="art"><div class="orbit"></div><img src="assets/desk.webp" alt="كتب وقبعة تخرّج وساعة وكراسة" fetchpriority="high"><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i></div></section>'
 }
 const doneList=()=>all.filter(u=>done(u.id));
-let sel=clamp(today),calendarView='exams',qcourse='edu',mode='short',qtype='any',filter='all';
+let sel=clamp(today),calendarView='exams',qcourse=nextExam()?.id||'edu',mode='short',qtype='any',filter='all';
 function week(d){
  const start=Math.max(firstDay,Math.min(26,d-3));
  return '<div class="week">'+Array.from({length:7},(_,i)=>{let k=start+i,isexam=courses.some(b=>b.day===k);
@@ -121,14 +122,14 @@ function examNotice(d){const b=courses.find(b=>b.day===d);return !b?'':'<div cla
 function daily(d){
  const arr=plan[d],groups=subjectSets(arr),count=groups.filter(g=>g.every(done)).length,total=groups.length,progress=pct(arr.filter(done).length,arr.length),mins=arr.filter(x=>!done(x)).reduce((a,id)=>a+taskMins(id),0),backlog=pending();
  const subtitle=mins?(n(mins)+' دقيقة تقريبًا'):arr.length?'اكتملت المهام':'آخر يوم';
- return '<section class="card today"><div class="row"><div><h2>'+(d===today?'خطة النهارده':d===today+1?'خطة بكرة':'خطة '+dt(d))+'</h2><small>'+(d===today||d===today+1?wd(d)+' '+dt(d)+' · ':'')+(total===0?'':total===2&&arr.every(id=>units[id])?'مادتين &nbsp;·&nbsp; ':total===1?'مادة واحدة &nbsp;·&nbsp; ':'مراجعة وحل &nbsp;·&nbsp; ')+subtitle+'</small></div><div class="ring" style="--fill:'+progress+'%"><b>'+n(progress)+'٪</b></div></div>'+week(d)+examNotice(d)+(d===today&&backlog.length?'<details class="past"><summary>لسه عندك '+n(backlog.length)+' من مهام الأيام اللي فاتت</summary>'+backlog.map(x=>task(x)).join('')+'</details>':'')+planRows(arr)+(d===today&&due().length?btn('استرجاع سريع · ٥ دقايق','due','soft wide','redo'):'')+'<div class="row bottom">'+(d===today&&d<32?btn('خطة بكرة','pick:'+(d+1),'soft'):d!==clamp(today)?btn(today<firstDay?'أول يوم':'خطة النهارده','pick:'+clamp(today),'soft'):'')+link('الخطة الكاملة','calendar/plan')+(arr.some(id=>units[id])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'subtle','quiz'):'')+'</div></section>'
+ return '<section class="card today"><div class="row"><div><h2>'+(d===today?'خطة النهارده':d===today+1?'خطة بكرة':'خطة '+dt(d))+'</h2><small>'+(d===today||d===today+1?wd(d)+' '+dt(d)+' · ':'')+(total===0?'':new Set(arr.map(id=>bookFor(id).id)).size===1?'مادة واحدة &nbsp;·&nbsp; ':'مراجعة وحل &nbsp;·&nbsp; ')+subtitle+'</small></div><div class="ring" style="--fill:'+progress+'%"><b>'+n(progress)+'٪</b></div></div>'+week(d)+examNotice(d)+(d===today&&backlog.length?'<details class="past"><summary>لسه عندك '+n(backlog.length)+' من مهام الأيام اللي فاتت</summary>'+backlog.map(x=>task(x)).join('')+'</details>':'')+planRows(arr)+(d===today&&due().length?btn('استرجاع سريع · ٥ دقايق','due','soft wide','redo'):'')+'<div class="row bottom">'+(d===today&&d<32?btn('خطة بكرة','pick:'+(d+1),'soft'):d!==clamp(today)?btn(today<firstDay?'أول يوم':'خطة النهارده','pick:'+clamp(today),'soft'):'')+link('الخطة الكاملة','calendar/plan')+(arr.some(id=>units[id])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'subtle','quiz'):'')+'</div></section>'
 }
 function examsCompact(){
  let upcoming=courses.filter(b=>!isPast(b));
  return '<section class="card exams"><div class="row"><h2>الامتحانات الجاية</h2>'+link('عرض الكل','calendar')+'</div>'+(upcoming.length?upcoming.slice(0,4).map((b,i)=>'<a href="#course/'+b.id+'" class="exrow"><span class="calnum '+(i===0?'nearest':'')+'"><b>'+daynum(b.day)+'</b><small>'+month(b.day)+'</small></span><div class="grow"><b>'+b.short+'</b><small>'+wd(b.day)+' &nbsp;·&nbsp; ٩ صباحًا</small></div><small class="delta '+(i===0?'soon':'')+'">'+delta(b.day)+'</small></a>').join(''):'<p>انتهت الامتحانات السبعة.</p>')+'<div class="caption">'+ic('time',17)+'كل امتحان مدته ساعة ونص</div></section>'
 }
 function home(){
- return hero()+'<div class="shortcuts" aria-label="المواد السبعة">'+courses.map(b=>'<a href="#course/'+b.id+'"><img alt="" src="assets/'+b.id+'.webp"><span>'+b.short+'</span></a>').join('')+'</div><div class="dash"><div id="daily">'+daily(sel)+'</div><aside>'+examsCompact()+(errors().length?btn('راجع أخطاءك ('+n(errors().length)+')','errors','soft wide','redo'):'')+'</aside></div>'
+ return hero()+'<div class="shortcuts" aria-label="المواد السبعة">'+courses.map(b=>'<a href="#course/'+b.id+'"><img alt="" src="assets/'+b.id+'.webp"><span>'+b.short+'</span></a>').join('')+'</div><div class="dash"><div id="daily">'+daily(sel)+'</div><aside>'+examsCompact()+(currentErrors().length?btn('راجع أخطاء المادة الحالية ('+n(currentErrors().length)+')','currentErrors','soft wide','redo'):'')+'</aside></div>'
 }
 function tile(b){
  let k=courseDone(b);
@@ -188,7 +189,7 @@ function schedule(view){
  return heading('جدولك الدراسي','من '+wd(firstDay)+' '+dt(firstDay,true)+' لحد السبت ١٦ يناير ٢٠٢٧، بتوقيت القاهرة.',btn('أضف الامتحانات للتقويم','exportCal','soft','calendar'))+'<div class="tabs">'+link('الامتحانات','calendar',calendarView==='exams'?'sel':'')+link('خطة كل يوم','calendar/plan',calendarView==='plan'?'sel':'')+'</div>'+(calendarView==='plan'?dailyPlan():'<div class="hintline">'+ic('time')+'كل الامتحانات من ٩:٠٠ إلى ١٠:٣٠ صباحًا. الفاصل محسوب من غير يومي الامتحان.</div><div class="calgrid">'+courses.map((b,i)=>'<a href="#course/'+b.id+'" class="card examinfo '+(isPast(b)?'pastExam':'')+'"><div class="row">'+img(b)+'<div class="grow"><small>'+wd(b.day)+' '+dt(b.day,true)+'</small><h3>'+b.name+'</h3></div><span class="badge">'+delta(b.day)+'</span></div><div class="meta"><small>'+(i?'الفاصل &nbsp; '+span(b.gap)+' كاملة':span(b.gap)+' من بداية الخطة')+'</small><small>مجهود '+b.level+'</small></div><p>'+b.reason+'</p></a>').join('')+'</div><p>مستوى المجهود تقدير مبني على حجم المحتوى ونوع التطبيق والفاصل بين الامتحانات. افتح أي مادة عشان تشوف دروسها.</p>'+subjectWarning(BOOKS.growth))
 }
 function dailyPlan(){
- return '<div class="hintline">'+ic('calendar')+'من '+daynum(firstDay)+' إلى ٢١ ديسمبر هتذاكر العلوم التربوية كل يوم، ومعاها عربي أو موسيقى نظري بالتبادل. يوم ٢٢ للمراجعة والامتحان التجريبي. في اليوم التالي استرجع اللي ذاكرته من البطاقات، وبعد ٣ أيام جرّب أسئلته تاني. تقديرات الوقت من غير فترات الراحة.</div><div class="reading planlist">'+(pending().length?'<details class="card"><summary>مهام فاتتك لمواد لسه امتحانها مجاش ('+n(pending().length)+')</summary>'+pending().map(id=>task(id)).join('')+'</details>':'')+plan.map((arr,d)=>{if(d<firstDay)return '';let b=courses.find(x=>x.day===d);return '<details id="d'+d+'" class="card '+(d===today?'isToday':'')+'" '+(d===clamp(today)?'open':'')+'><summary><span class="grow"><b>'+(d===today?'النهارده · ':d===today+1?'بكرة · ':'')+wd(d)+' '+dt(d)+'</b><small>'+(b?'امتحان '+b.short+' &nbsp; ':'')+[...new Set(arr.map(id=>bookFor(id).short))].join('، ')+'</small></span><small>'+n(arr.reduce((a,id)=>a+taskMins(id),0))+' د</small></summary>'+examNotice(d)+planRows(arr)+(arr.some(x=>units[x])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'soft','quiz'):'')+'</details>'}).join('')+'</div>'
+ return '<div class="hintline">'+ic('calendar')+'من ١٩ إلى ٢٢ ديسمبر العلوم التربوية فقط. بعد كل امتحان وفترة راحة تبدأ المادة اللي بعدها. آخر يوم قبل كل امتحان فيه مراجعة وامتحان تجريبي؛ العربي والنمو فيهما كمان آخر أجزاء الشرح لضيق الفاصل. تقديرات الوقت من غير فترات الراحة؛ راجع أخطاء المادة الحالية بين الجلسات.</div><div class="reading planlist">'+(pending().length?'<details class="card"><summary>مهام فاتتك لمواد لسه امتحانها مجاش ('+n(pending().length)+')</summary>'+pending().map(id=>task(id)).join('')+'</details>':'')+plan.map((arr,d)=>{if(d<firstDay)return '';let b=courses.find(x=>x.day===d);return '<details id="d'+d+'" class="card '+(d===today?'isToday':'')+'" '+(d===clamp(today)?'open':'')+'><summary><span class="grow"><b>'+(d===today?'النهارده · ':d===today+1?'بكرة · ':'')+wd(d)+' '+dt(d)+'</b><small>'+(b?'امتحان '+b.short+' &nbsp; ':'')+[...new Set(arr.map(id=>bookFor(id).short))].join('، ')+'</small></span><small>'+n(arr.reduce((a,id)=>a+taskMins(id),0))+' د</small></summary>'+examNotice(d)+planRows(arr)+(arr.some(x=>units[x])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'soft','quiz'):'')+'</details>'}).join('')+'</div>'
 }
 function stats(){
  let seen=qs.filter(q=>st.ans[q.id]),right=seen.filter(q=>st.ans[q.id].ok).length,marked=all.filter(u=>st.marks[u.id]),notes=all.filter(u=>st.notes[u.id]?.trim()),k=doneList().length;
@@ -198,7 +199,7 @@ function dropdown(id,opts,selected,label){
  return '<label>'+label+'<div class="select"><select id="'+id+'">'+opts.map(([v,t])=>'<option value="'+v+'" '+(v===selected?'selected':'')+'>'+t+'</option>').join('')+'</select>'+ic('down',16)+'</div></label>'
 }
 function pool(){return (qcourse==='mixed'?qs:BOOKS[qcourse].q).filter(q=>qtype==='any'||(qtype==='tf'?q.o.length===2:q.o.length>2))}
-const due=()=>all.filter(u=>done(u.id)&&!isPast(BOOKS[u.c])&&[1,3,7].includes(today-st.done[u.id])).flatMap(u=>u.q);
+const due=()=>all.filter(u=>done(u.id)&&u.c===nextExam()?.id&&[1,3,7].includes(today-st.done[u.id])).flatMap(u=>u.q);
 function trainer(){
  let b=BOOKS[qcourse],errs=errors(),sess=st.sess;
  return heading('ساحة التدريب',n(qs.length)+' سؤال بتصحيح مفسّر، و'+n(all.length)+' سؤال استرجاع تقدر تجاوب عليه بنفسك.')+(sess?'<div class="row card ongoing"><div><h3>عندك تدريب مفتوح</h3><small>'+esc(sess.label)+' · '+n(sess.i+1)+' من '+n(sess.ids.length)+'</small></div>'+btn('كمّل','resume','solid','play')+'</div>':'')+'<div class="dash"><section class="card setup"><h2>حضّر اختبارك</h2>'+dropdown('qcourse',[...courses.map(b=>[b.id,b.short]),['mixed','كل المواد']],qcourse,'المادة')+'<div class="tabs">'+btn('تدريب سريع','mode:short',mode==='short'?'sel':'')+btn('امتحان تجريبي','mode:exam',mode==='exam'?'sel':'')+'</div>'+(mode==='short'?dropdown('qtype',[['any','اختيار وصح وغلط'],['choice','اختيار من متعدد'],['tf','صح وغلط']],qtype,'نوع الأسئلة')+dropdown('qlen',[[10,'١٠ أسئلة'],[20,'٢٠ سؤالًا'],['all','كل الأسئلة ('+n(pool().length)+')']],10,'عدد الأسئلة')+'<p>هتعرف الإجابة والسبب بعد كل سؤال، مع أولوية للأسئلة اللي لسه ما حلّتهاش.</p>'+btn('ابدأ التدريب','startq','solid wide','play'):'<h3>٩٠ دقيقة &nbsp;·&nbsp; ٤٠ سؤال موضوعي'+(qcourse==='arabic'?' وسؤالين مقاليين':'')+'</h3><p>'+(qcourse==='arabic'?'تقسيم التدريب مستوحى من مراجعة المحاضرة. الأسئلة مأخوذة من بنك المادة، والمقالي بتقيّمه بنفسك قدّام نموذج الإجابة.':'ده تدريب مقترح لمدة الامتحان، وشكل الورقة الفعلي ممكن يختلف.')+' النتيجة والتفسير بعد التسليم. الوقت بيستمر لو خرجت.</p>'+btn('ابدأ الامتحان','mock:'+qcourse,'solid wide','timer'))+'</section><aside><section class="card"><div class="row"><h2>دفتر الأخطاء</h2><span class="number">'+n(errs.length)+'</span></div><p>'+(errs.length?'كل إجابة غلط اتسجّلت مع جزءها. لما تجاوب صح هتخرج من الدفتر.':'لما تغلط في سؤال، هيتسجّل هنا تلقائيًا عشان تجربه مرة تانية.')+'</p>'+btn('اختبرني في أخطائي','errors','soft wide','redo',errs.length?'':'disabled')+'</section><section class="card"><h3>مراجعة متباعدة</h3><p>بعد يوم و٣ و٧ أيام من إتمام كل جزء، هنرجّع لك أسئلة منه هنا لحد امتحان المادة.</p>'+(due().length?btn('راجع دلوقتي','due','soft wide','redo'):'<small>مفيش موضوعات مستحقة حاليًا.</small>')+'</section>'+(b?'<section class="card"><h3>استرجاع '+b.short+'</h3><p>جرّب تشرح الإجابة من ذاكرتك قبل ما تقلب البطاقة.</p>'+link('افتح البطاقات','cards/'+b.id,'soft wide','stack')+'</section>':'')+'</aside></div>'+(errs.length?'<details class="card blocktitle"><summary>الموضوعات اللي محتاجة مراجعة</summary>'+[...new Set(errs.map(q=>q.uid))].map(x=>task(x)).join('')+'</details>':'')
@@ -307,7 +308,7 @@ function render(top=true){
  else if(path==='review'&&b)v=review(b);
  else if(path==='cards'&&b){cardSet=[];v=flash(b)}
  else if(path==='calendar')v=schedule(id);
- else if(path==='quiz'){if(b&&top)qcourse=id;v=trainer()}
+ else if(path==='quiz'){if(top)qcourse=b?id:nextExam()?.id||qcourse;v=trainer()}
  else if(path==='stats')v=stats();
  else if(path==='session')v=qpanel();
  else if(path==='result')v=resultPanel();
@@ -359,6 +360,7 @@ document.addEventListener('click',ev=>{
  case 'startq':{let p=shuffle(pool()).sort((a,b)=>Number(!!st.ans[a.id])-Number(!!st.ans[b.id]));openSet(p.slice(0,Number($('#qlen').value)||p.length),BOOKS[qcourse]?.short||'تدريب شامل');break}
  case 'daily':openSet(shuffle(plan[+id].filter(x=>units[x]).flatMap(x=>shuffle(units[x].q).slice(0,3))),'اختبار '+dt(+id));break;
  case 'due':openSet(shuffle(due()).slice(0,6),'مراجعة متباعدة');break;
+ case 'currentErrors':openSet(shuffle(currentErrors()),'أخطاء المادة الحالية');break;
  case 'errors':openSet(shuffle(errors()),'مراجعة الأخطاء');break;
  case 'retry':openSet(shuffle(result.wrong),'تثبيت الإجابات');break;
  case 'replace':newQuiz(queued);break;
