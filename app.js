@@ -1,4 +1,5 @@
 'use strict';
+function startFehres({BOOKS,meta,firstDay,layout,pose}) {
 const $=s=>document.querySelector(s), app=$('#app'),dlg=$('#dlg');
 const paths={
  home:'M3 10l9-8 9 8v9a2 2 0 01-2 2h-5v-7h-4v7H5a2 2 0 01-2-2z',
@@ -31,17 +32,7 @@ const link=(label,h,cls='link',i='')=>'<a class="'+cls+'" href="#'+h+'">'+(i?ic(
 const pct=(a,b)=>b?Math.round(a*100/b):0,bar=(a,b)=>'<div class="bar"><i style="width:'+pct(a,b)+'%"></i></div>';
 const shuffle=list=>{let a=[...list];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 const nav=[['home','الرئيسية'],['books','المواد'],['quiz','التدريب'],['calendar','الجدول'],['stats','تقدّمي']];
-const meta=[
- ['العلوم التربوية','مدخل إلى العلوم التربوية لطفل الروضة',8,'مرتفع','أول امتحان، وفيه أسماء مفكرين وتواريخ ومقارنات. هنخلّص الشرح قبل يوم المراجعة.','#ddf4e8'],
- ['التربية الموسيقية','المهارات الأساسية في التربية الموسيقية للأطفال',12,'مرتفع','المراجعة للتحريري فقط. قارن بين الرموز والأزمنة وحلّ أسئلة على طرق التدريس والآلات.','#eee9ff'],
- ['اللغة العربية','اللغة العربية',15,'مرتفع','أطول مسار وفيه إعراب وبلاغة ومقالي. هنبدأ بعد امتحان الموسيقى يوم ٢٧ ديسمبر، ويوم ٢٩ أطول يوم وفيه مراجعة وامتحان تجريبي.','#ffefcf'],
- ['التدريب الميداني','التدريب الميداني',19,'متوسط','المواقف قريبة من التطبيق، لكن الاستمارات والأرقام محتاجة حل بإيدك.','#e1f3fa'],
- ['العلوم النفسية','مدخل إلى العلوم النفسية',25,'متوسط إلى مرتفع','مدارس ومصطلحات متشابهة. عندك وقت من بعد امتحان الميداني لحد ٨ يناير، كله للعلوم النفسية.','#fff2c9'],
- ['علم نفس النمو','علم نفس النمو ومشكلات الطفولة',28,'مرتفع','الفصول الأربعة فيها نظريات وتطبيقات. هنبدأ بعد امتحان العلوم النفسية يوم ٩ يناير؛ يوم ١١ نكمّل آخر جزئين ونراجع.','#def4e6'],
- ['التربية الرياضية','المهارات الأساسية في التربية الرياضية',32,'متوسط إلى مرتفع','سبعة فصول فيها نظريات وأوضاع حركية. تدرّب على الرسم وكتابة التمرين.','#ffe5d9']
-];
 // Day zero stays fixed to preserve progress dates and the exam calendar.
-const firstDay=4;
 const ids=keys(BOOKS),units={},Qs={},all=[],base=Date.UTC(2026,11,15),dayms=86400000;
 ids.forEach((id,i)=>{
  const b=BOOKS[id];[b.short,b.name,b.day,b.level,b.reason,b.bg]=meta[i];b.id=id;b.gap=i?b.day-meta[i-1][2]-1:b.day-firstDay;
@@ -49,7 +40,6 @@ ids.forEach((id,i)=>{
  b.q=b.units.flatMap(u=>u.q);
 });
 const courses=values(BOOKS),qs=values(Qs);
-const layout=["","","","","05","05","05","R0","14","15","14","R1","27","28","25 R2","35","35","35","R3","42","43","43","43","43","R4","55","55","52 R5","64","65","65","R6",""];
 const counters=ids.map(()=>0);
 const plan=layout.map((s,d)=>s?s.split(' ').flatMap(tok=>{
  if(tok[0]==='R')return ['review-'+ids[+tok[1]],'mock-'+ids[+tok[1]]];
@@ -152,7 +142,7 @@ function savedBtn(u){return btn(st.marks[u.id]?'محفوظ':'احفظ الجزء
 function lesson(u,embedded=false){
  const b=BOOKS[u.c],q=u.recall;
  if(!embedded){st.last=u.id;save()}
- const figure=(u.id==='sport-12'?'<img class="diagram" alt="رسم توضيحي للأوضاع الخمسة والانبطاح" src="sport-poses.svg">':'');
+ const figure=(u.id==='sport-12'?'<img class="diagram" alt="رسم توضيحي للأوضاع الخمسة والانبطاح" src="'+pose+'">':'');
  const html='<div class="reading">'+crumbs(b,u)+'<div class="lessonTop row"><div>'+savedBtn(u)+'</div><div class="actions">'+btn('أ +','size:1','circle','','aria-label="كبّر الخط"')+btn('أ −','size:-1','circle','','aria-label="صغّر الخط"')+btn('اختبرني','practice:'+u.id,'solid','quiz')+'</div></div><article class="card" style="--scale:'+st.size+'px"><small class="hint">'+u.chapter+'</small><h1>'+u.title+'</h1><div class="caption">'+ic('book',17)+'صفحات الملف <bdi dir="rtl">'+n(u.pages).replace('–',' إلى ')+'</bdi> &nbsp;·&nbsp; '+n(u.q.length)+' أسئلة &nbsp;·&nbsp; ٢٠ دقيقة مع التطبيق</div><p class="intro">'+u.intro+'</p><div class="explain">'+u.blocks.map(([k,v])=>'<section><h2>'+k+'</h2><p>'+v+'</p></section>').join('')+'<section class="example"><h3>'+ic('sun')+' مثال تطبيقي</h3><p>'+u.example+'</p></section>'+figure+'</div><section class="retrieval"><div class="row"><h2>جرّب تفتكر</h2>'+btn('اخفِ الشرح','hide','link')+'</div><p>'+q[0]+'</p><textarea data-note="'+u.id+'" placeholder="جاوب بصوتك أو اكتب هنا، وإجابتك هتتحفظ تلقائيًا." aria-label="إجابتك وملاحظاتك">'+esc(st.notes[u.id])+'</textarea><details><summary>قارن بالإجابة النموذجية</summary><p>'+q[1]+'</p></details></section><div class="actions footact">'+btn('ابدأ أسئلة الجزء','practice:'+u.id,'solid','quiz')+btn(done(u.id)?'إلغاء إتمام الجزء':'وصلت لحد هنا','finish:'+u.id,'soft',done(u.id)?'redo':'check')+'</div><small>إكمال الأسئلة بيسجّل الجزء تلقائيًا. هتلاقي أي إجابة غلط في صفحة التدريب.</small></article><div class="row bottom">'+link('فصول المادة','course/'+u.c)+(b.units[u.j+1]?link('الموضوع التالي','read/'+b.units[u.j+1].id):link('راجع المادة','review/'+u.c))+'</div></div>'
  if(embedded)return '<div id="at-'+u.id+'" class="unitblock">'+html.slice(html.indexOf('<article'),html.indexOf('</article>')+10).replace('<h1>','<h2 class="topicTitle">').replace('</h1>','</h2>').replace('<div class="actions footact">','<div class="actions footact">'+savedBtn(u))+'</div>';
  return html
@@ -189,7 +179,7 @@ function schedule(view){
  return heading('جدولك الدراسي','من '+wd(firstDay)+' '+dt(firstDay,true)+' لحد السبت ١٦ يناير ٢٠٢٧، بتوقيت القاهرة.',btn('أضف الامتحانات للتقويم','exportCal','soft','calendar'))+'<div class="tabs">'+link('الامتحانات','calendar',calendarView==='exams'?'sel':'')+link('خطة كل يوم','calendar/plan',calendarView==='plan'?'sel':'')+'</div>'+(calendarView==='plan'?dailyPlan():'<div class="hintline">'+ic('time')+'كل الامتحانات من ٩:٠٠ إلى ١٠:٣٠ صباحًا. الفاصل محسوب من غير يومي الامتحان.</div><div class="calgrid">'+courses.map((b,i)=>'<a href="#course/'+b.id+'" class="card examinfo '+(isPast(b)?'pastExam':'')+'"><div class="row">'+img(b)+'<div class="grow"><small>'+wd(b.day)+' '+dt(b.day,true)+'</small><h3>'+b.name+'</h3></div><span class="badge">'+delta(b.day)+'</span></div><div class="meta"><small>'+(i?'الفاصل &nbsp; '+span(b.gap)+' كاملة':span(b.gap)+' من بداية الخطة')+'</small><small>مجهود '+b.level+'</small></div><p>'+b.reason+'</p></a>').join('')+'</div><p>مستوى المجهود تقدير مبني على حجم المحتوى ونوع التطبيق والفاصل بين الامتحانات. افتح أي مادة عشان تشوف دروسها.</p>'+subjectWarning(BOOKS.growth))
 }
 function dailyPlan(){
- return '<div class="hintline">'+ic('calendar')+'من ١٩ إلى ٢٢ ديسمبر العلوم التربوية فقط. بعد كل امتحان وفترة راحة تبدأ المادة اللي بعدها. آخر يوم قبل كل امتحان فيه مراجعة وامتحان تجريبي؛ العربي والنمو فيهما كمان آخر أجزاء الشرح لضيق الفاصل. تقديرات الوقت من غير فترات الراحة؛ راجع أخطاء المادة الحالية بين الجلسات.</div><div class="reading planlist">'+(pending().length?'<details class="card"><summary>مهام فاتتك لمواد لسه امتحانها مجاش ('+n(pending().length)+')</summary>'+pending().map(id=>task(id)).join('')+'</details>':'')+plan.map((arr,d)=>{if(d<firstDay)return '';let b=courses.find(x=>x.day===d);return '<details id="d'+d+'" class="card '+(d===today?'isToday':'')+'" '+(d===clamp(today)?'open':'')+'><summary><span class="grow"><b>'+(d===today?'النهارده · ':d===today+1?'بكرة · ':'')+wd(d)+' '+dt(d)+'</b><small>'+(b?'امتحان '+b.short+' &nbsp; ':'')+[...new Set(arr.map(id=>bookFor(id).short))].join('، ')+'</small></span><small>'+n(arr.reduce((a,id)=>a+taskMins(id),0))+' د</small></summary>'+examNotice(d)+planRows(arr)+(arr.some(x=>units[x])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'soft','quiz'):'')+'</details>'}).join('')+'</div>'
+ return '<div class="hintline">'+ic('calendar')+'العلوم التربوية فقط لحد امتحان الأربعاء. الأحد الفصلين الأول والتاني، والاثنين من الثالث للخامس، والثلاثاء للمراجعة والامتحان التجريبي. بعد كل امتحان وفترة راحة تبدأ المادة اللي بعدها. آخر يوم قبل كل امتحان فيه مراجعة وامتحان تجريبي؛ العربي والنمو فيهما كمان آخر أجزاء الشرح لضيق الفاصل. تقديرات الوقت من غير فترات الراحة؛ راجع أخطاء المادة الحالية بين الجلسات.</div><div class="reading planlist">'+(pending().length?'<details class="card"><summary>مهام فاتتك لمواد لسه امتحانها مجاش ('+n(pending().length)+')</summary>'+pending().map(id=>task(id)).join('')+'</details>':'')+plan.map((arr,d)=>{if(d<firstDay)return '';let b=courses.find(x=>x.day===d);return '<details id="d'+d+'" class="card '+(d===today?'isToday':'')+'" '+(d===clamp(today)?'open':'')+'><summary><span class="grow"><b>'+(d===today?'النهارده · ':d===today+1?'بكرة · ':'')+wd(d)+' '+dt(d)+'</b><small>'+(b?'امتحان '+b.short+' &nbsp; ':'')+[...new Set(arr.map(id=>bookFor(id).short))].join('، ')+'</small></span><small>'+n(arr.reduce((a,id)=>a+taskMins(id),0))+' د</small></summary>'+examNotice(d)+planRows(arr)+(arr.some(x=>units[x])?btn(d===today?'اختبار اليوم':d===today+1?'اختبار بكرة':'اختبار '+dt(d),'daily:'+d,'soft','quiz'):'')+'</details>'}).join('')+'</div>'
 }
 function stats(){
  let seen=qs.filter(q=>st.ans[q.id]),right=seen.filter(q=>st.ans[q.id].ok).length,marked=all.filter(u=>st.marks[u.id]),notes=all.filter(u=>st.notes[u.id]?.trim()),k=doneList().length;
@@ -392,3 +382,4 @@ function refresh(){
 }
 setInterval(tick,1000);setInterval(refresh,30000);window.addEventListener('pageshow',refresh);
 render();tick();
+}
