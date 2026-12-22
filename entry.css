@@ -24,3 +24,18 @@ body:has(> #locked){padding:0}
   #entry h1{margin:16px 0 12px;font-size:1.55rem}
 }
 @media(max-height:530px) and (max-width:700px){.entry-art{display:none}}
+
+#entry [hidden],#invitePanel [hidden]{display:none!important}
+#deviceBox p,#invitePanel p,#ownerHint{color:#395651;line-height:1.85;font-size:.96rem}
+#entry input[data-link],#invitePanel input{width:100%;min-height:46px;border-radius:11px;border:1px solid var(--border);padding:10px;background:#f4f9f7;font-size:.9rem;text-align:left}
+#deviceBox .actions,#invitePanel .actions{margin:12px 0 18px}
+#deviceBox .actions>*,#invitePanel .actions>*{flex:auto}
+#invitePanel .row{justify-content:space-between;margin-bottom:12px}
+#invitePanel h2{font-size:1.2rem}
+#invitePanel hr{margin:19px 0;border:0;border-top:1px solid var(--border)}
+.fp22{display:inline-block;background:#fff3cd;padding:4px 12px;letter-spacing:.06em;border-radius:9px;font-weight:700;color:#764c09}
+#badReq{color:#9d2727;margin-block:8px}
+.switch22{margin-top:14px;min-height:38px}
+.inviteBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;padding:13px 18px;background:white;border:1px solid var(--border);border-radius:18px}
+.inviteBar small{flex:1 1 174px}.inviteBar button{min-height:41px}.inviteBar .soft{padding:6px 16px}
+@media(max-width:490px){.inviteBar{padding:10px 14px}.inviteBar small{font-size:.82rem}.inviteBar button{flex-grow:1}#entry h1{font-size:1.28rem}}

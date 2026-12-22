@@ -11,11 +11,11 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/woff" href="assets/NotoSansArabic-Regular.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="assets/NotoKufiArabic-Bold.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261222">
-<link rel="stylesheet" href="entry.css?v=20261222">
-<script defer src="courses.js?v=20261222"></script>
-<script defer src="app.js?v=20261222"></script>
-<script defer src="gate.js?v=20261222"></script>
+<link rel="stylesheet" href="style.css?v=20261222b">
+<link rel="stylesheet" href="entry.css?v=20261222b">
+<script defer src="courses.js?v=20261222b"></script>
+<script defer src="app.js?v=20261222b"></script>
+<script defer src="gate.js?v=20261222b"></script>
 </head>
 <body>
 <main id="locked">
@@ -24,14 +24,15 @@
     <form id="entry" autocomplete="off">
       <div class="brand"><img src="assets/mark.svg" width="43" height="43" alt="">فِهرس</div>
       <h1 id="entry-title">أهلًا بيك</h1>
-      <label for="phrase">كلمة السر</label>
+      <section id="deviceBox" hidden aria-live="polite"></section>
+      <div id="normal"><p id="ownerHint"></p><label for="phrase">كلمة سر صاحب المنصة</label>
       <div class="entry-field">
         <input id="phrase" type="password" dir="ltr" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="feedback">
         <button type="button" id="show-phrase" aria-controls="phrase" aria-pressed="false">إظهار</button>
       </div>
       <small id="feedback" role="alert"></small>
       <button class="solid wide" id="unlock" type="submit" disabled>دخول</button>
-      <noscript>فعّل جافاسكريبت عشان تفتح المنصة.</noscript>
+      <noscript>فعّل جافاسكريبت عشان تفتح المنصة.</noscript></div>
     </form>
   </section>
 </main>
@@ -39,6 +40,7 @@
 <header><div class="wrap head"><a class="brand" href="#home"><img src="assets/mark.svg" width="48" height="48" alt="">فِهرس</a><nav></nav><div id="tools"></div></div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><span>فِهرس &nbsp;·&nbsp; رياض الأطفال &nbsp; / &nbsp; الفرقة الأولى</span><a href="#stats">تقدّمك محفوظ على المتصفح ده</a><button type="button" id="lock">قفل المنصة</button></footer>
+<dialog id="invitePanel" aria-label="دعوة متصفح"><div class="row"><strong>فِهرس · إدارة الدخول</strong><button type="button" id="exitInvite" class="circle" aria-label="إغلاق">×</button></div><div id="inviteBody"></div></dialog>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div>
 </template>
 </body></html>
